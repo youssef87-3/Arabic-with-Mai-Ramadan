@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>دروس الأستاذة مي رمضان</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #6a0dad, #7ec8e3);
+      color: white;
+      text-align: center;
+    }
+
+    .container {
+      padding: 60px 20px;
+    }
+
+    h1 {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 20px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 25px;
+      margin: 10px;
+      font-size: 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: white;
+      background-color: #ff4da6;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #e60073;
+      transform: scale(1.05);
+    }
+
+    .section {
+      background: white;
+      color: black;
+      margin-top: 50px;
+      padding: 40px 20px;
+      border-radius: 25px 25px 0 0;
+    }
+
+    input {
+      width: 80%;
+      max-width: 400px;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>الأستاذة مي رمضان</h1>
+    <p>دروس اللغة العربية للمرحلة الابتدائية</p>
+
+    <a href="#form" class="btn">سجل الآن</a>
+    <a href="https://wa.me/201154651919" class="btn">تواصل واتساب</a>
+  </div>
+
+  <div class="section" id="form">
+    <h2>بيانات التسجيل</h2>
+
+    <form onsubmit="sendToWhatsApp(); return false;">
+      <input type="text" id="student" placeholder="اسم الطالب" required><br>
+      <input type="text" id="grade" placeholder="الصف الدراسي" required><br>
+      <input type="text" id="parentName" placeholder="اسم ولي الأمر" required><br>
+      <input type="text" id="parentPhone" placeholder="رقم ولي الأمر" required><br>
+
+      <button class="btn" type="submit">إرسال التسجيل</button>
+    </form>
+  </div>
+
+  <script>
+    function sendToWhatsApp() {
+      let student = document.getElementById("student").value;
+      let grade = document.getElementById("grade").value;
+      let parentName = document.getElementById("parentName").value;
+      let parentPhone = document.getElementById("parentPhone").value;
+
+      let message =
+`📚 تسجيل جديد
+👩‍🎓 اسم الطالب: ${student}
+🏫 الصف: ${grade}
+👨‍👩‍👧 اسم ولي الأمر: ${parentName}
+📞 رقم ولي الأمر: ${parentPhone}`;
+
+      let url = "https://wa.me/201154651919?text=" + encodeURIComponent(message);
+
+      window.open(url, "_blank");
+    }
+  </script>
+
+</body>
+</html>
